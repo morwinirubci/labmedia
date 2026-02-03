@@ -2,7 +2,7 @@
 
 ## Описание
 
-Проект содержит два универсальных composable на Vue 3 и TypeScript:
+Проект содержит
 
 1. **useFormValidation** - для валидации форм с гибкой системой правил
 2. **useHttp** - для работы с HTTP API запросами
@@ -17,34 +17,6 @@
 ```bash
 nvm use
 ```
-
-**С автоматическим переключением (настройка NVM):**
-Добавьте в `.zshrc` или `.bashrc`:
-```bash
-autoload -U add-zsh-hook
-load-nvmrc() {
-  local node_version="$(nvm version)"
-  local nvmrc_path="$(nvm_find_nvmrc)"
-  
-  if [ -n "$nvmrc_path" ]; then
-    local nvmrc_node_version=$(nvm version "$(cat "${nvmrc_path}")")
-    
-    if [ "$nvmrc_node_version" = "N/A" ]; then
-      nvm install
-    elif [ "$nvmrc_node_version" != "$node_version" ]; then
-      nvm use
-    fi
-  fi
-}
-add-zsh-hook chpwd load-nvmrc
-load-nvmrc
-```
-
-**С другими менеджерами версий:**
-- `nodenv`: автоматически использует `.node-version`
-- `n`: `n auto`
-- `fnm`: `fnm use`
-
 ### Установка зависимостей и запуск
 
 ```bash
@@ -255,9 +227,5 @@ const fetchUsers = async () => {
 
 - Vue 3 Composition API
 - TypeScript
-- Vite
-- Реактивность из коробки
 
-## Автор
 
-Разработано как тестовое задание для демонстрации навыков работы с Vue 3, TypeScript и Composition API.

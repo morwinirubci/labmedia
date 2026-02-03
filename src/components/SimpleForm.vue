@@ -1,3 +1,33 @@
+<script setup lang="ts">
+import { useFormValidation } from '@/composables/useFormValidation'
+import { validators } from '@/utils/validators'
+
+const initialValues = {
+  email: '',
+  phone: '',
+  website: ''
+}
+
+const { formData, fieldStates, touchField, validateForm, isFormValid } = useFormValidation(
+  initialValues,
+  {
+    rules: {
+      email: [validators.required(), validators.email()],
+      phone: [validators.required(), validators.phone()],
+      website: [validators.url()]
+    },
+    validateOnChange: true,
+    validateOnBlur: true
+  }
+)
+
+const handleSubmit = () => {
+  if (validateForm()) {
+    console.log('Форма валидна:', formData)
+  }
+}
+</script>
+
 <template>
   <div class="simple-form">
     <h2>Простая форма с готовыми валидаторами</h2>
@@ -44,71 +74,42 @@
   </div>
 </template>
 
-<script setup lang="ts">
-import { useFormValidation } from '@/composables/useFormValidation'
-import { validators } from '@/utils/validators'
-
-const initialValues = {
-  email: '',
-  phone: '',
-  website: ''
-}
-
-const { formData, fieldStates, touchField, validateForm, isFormValid } = useFormValidation(
-  initialValues,
-  {
-    rules: {
-      email: [validators.required(), validators.email()],
-      phone: [validators.required(), validators.phone()],
-      website: [validators.url()]
-    },
-    validateOnChange: true,
-    validateOnBlur: true
-  }
-)
-
-const handleSubmit = () => {
-  if (validateForm()) {
-    console.log('Форма валидна:', formData)
-  }
-}
-</script>
 
 <style scoped>
 .simple-form {
   max-width: 500px;
-  margin: 2rem auto;
-  padding: 2rem;
+  margin: 32px auto;
+  padding: 32px;
   background: white;
   border-radius: 8px;
 }
 
 .field {
-  margin-bottom: 1.5rem;
+  margin-bottom: 24px;
 }
 
 label {
   display: block;
-  margin-bottom: 0.5rem;
+  margin-bottom: 8px;
   font-weight: 500;
 }
 
 input {
   width: 100%;
-  padding: 0.5rem;
+  padding: 8px;
   border: 1px solid #ddd;
   border-radius: 4px;
 }
 
 .error {
   color: #ef4444;
-  font-size: 0.875rem;
-  margin-top: 0.25rem;
+  font-size: 14px;
+  margin-top: 4px;
   display: block;
 }
 
 button {
-  padding: 0.75rem 1.5rem;
+  padding: 12px 24px;
   background: #4f46e5;
   color: white;
   border: none;

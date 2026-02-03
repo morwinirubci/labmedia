@@ -23,6 +23,6 @@ body {
 
 #app {
   min-height: 100vh;
-  padding: 2rem 0;
+  padding: 32px 0;
 }
 </style>
