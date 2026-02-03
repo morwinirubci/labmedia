@@ -2,6 +2,16 @@
 
 ## Установка
 
+### Переключение версии Node.js (рекомендуется)
+
+Проект требует Node.js 20.19+ или 22.12+. Используйте файл `.nvmrc`:
+
+```bash
+nvm use
+```
+
+### Установка зависимостей
+
 ```bash
 npm install
 ```
@@ -42,7 +52,7 @@ npm run build
 
 ### Примеры использования
 
-- `src/components/DemoForm.vue` - полноценная демо-форма регистрации
+- `src/components/LabmediaForm.vue` - полноценная форма регистрации
 - `src/components/SimpleForm.vue` - простой пример с готовыми валидаторами
 
 ## Быстрый пример - Валидация
@@ -93,7 +103,7 @@ src/
 ├── utils/                # Утилиты
 │   └── validators.ts
 └── components/           # Демо компоненты
-    ├── DemoForm.vue
+    ├── LabmediaForm.vue
     └── SimpleForm.vue
 ```
 

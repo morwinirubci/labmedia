@@ -9,6 +9,44 @@
 
 ## Установка и запуск
 
+### Автоматическое переключение версии Node.js
+
+Проект включает файлы `.nvmrc` и `.node-version` для автоматического переключения на Node.js 20.19+
+
+**С NVM (Node Version Manager):**
+```bash
+nvm use
+```
+
+**С автоматическим переключением (настройка NVM):**
+Добавьте в `.zshrc` или `.bashrc`:
+```bash
+autoload -U add-zsh-hook
+load-nvmrc() {
+  local node_version="$(nvm version)"
+  local nvmrc_path="$(nvm_find_nvmrc)"
+  
+  if [ -n "$nvmrc_path" ]; then
+    local nvmrc_node_version=$(nvm version "$(cat "${nvmrc_path}")")
+    
+    if [ "$nvmrc_node_version" = "N/A" ]; then
+      nvm install
+    elif [ "$nvmrc_node_version" != "$node_version" ]; then
+      nvm use
+    fi
+  fi
+}
+add-zsh-hook chpwd load-nvmrc
+load-nvmrc
+```
+
+**С другими менеджерами версий:**
+- `nodenv`: автоматически использует `.node-version`
+- `n`: `n auto`
+- `fnm`: `fnm use`
+
+### Установка зависимостей и запуск
+
 ```bash
 npm install
 npm run dev
@@ -25,7 +63,8 @@ src/
 │   ├── validation.ts
 │   └── http.ts
 ├── components/
-│   └── DemoForm.vue
+│   ├── LabmediaForm.vue
+│   └── SimpleForm.vue
 ├── App.vue
 └── main.js
 ```
@@ -207,7 +246,7 @@ const fetchUsers = async () => {
 
 ## Демо
 
-В проекте включена демо-форма регистрации, демонстрирующая работу обоих composables:
+В проекте включена форма регистрации (LabmediaForm), демонстрирующая работу обоих composables:
 - Валидация имени пользователя, email, пароля и возраста
 - Отправка данных на тестовый API
 - Визуализация всех состояний формы и HTTP запроса

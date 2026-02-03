@@ -1,11 +1,11 @@
 <template>
   <div id="app">
-    <DemoForm />
+    <LabmediaForm />
   </div>
 </template>
 
 <script setup lang="ts">
-import DemoForm from '@/components/DemoForm.vue'
+import LabmediaForm from '@/components/LabmediaForm.vue'
 </script>
 
 <style>

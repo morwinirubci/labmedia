@@ -80,7 +80,7 @@
 - `validators.ts` - набор готовых валидаторов (required, email, minLength, maxLength, phone, url, etc.)
 
 **Демо компоненты (src/components/):**
-- `DemoForm.vue` - полноценная демо-форма регистрации с валидацией и отправкой на сервер
+- `LabmediaForm.vue` - полноценная форма регистрации с валидацией и отправкой на сервер
 - `SimpleForm.vue` - простой пример использования готовых валидаторов
 
 **Документация:**
@@ -93,6 +93,7 @@
 **Конфигурация:**
 - `tsconfig.json` - конфигурация TypeScript
 - `vite.config.ts` - конфигурация Vite
+- `.nvmrc` / `.node-version` - автоматическое переключение версии Node.js
 - `.gitignore` - исключения для git
 - Полная настройка проекта на Vue 3 + TypeScript + Vite
 
@@ -126,7 +127,7 @@ labmedia/
 │   ├── utils/
 │   │   └── validators.ts           # Готовые валидаторы
 │   ├── components/
-│   │   ├── DemoForm.vue            # Демо-форма
+│   │   ├── LabmediaForm.vue        # Форма регистрации
 │   │   └── SimpleForm.vue          # Простой пример
 │   ├── App.vue
 │   ├── main.js
@@ -166,7 +167,8 @@ labmedia/
 ## Запуск проекта
 
 ```bash
-npm install
+nvm use             # Переключение на Node.js 20.19+ (если используется NVM)
+npm install         # Установка зависимостей
 npm run type-check  # Проверка типов
 npm run dev         # Запуск dev сервера
 npm run build       # Сборка продакшн
